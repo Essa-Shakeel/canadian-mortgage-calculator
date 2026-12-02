@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" style="--accent:#2563eb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian Mortgage Calculator · Free Open-Source Calculator</title>
+<meta name="description" content="Mortgage math done the Canadian way: semi-annual compounding and accelerated payments.">
+<meta property="og:title" content="Canadian Mortgage Calculator">
+<meta property="og:description" content="Mortgage math done the Canadian way: semi-annual compounding and accelerated payments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/canadian-mortgage-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/canadian-mortgage-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/canadian-mortgage-calculator/assets/og.png">
+<meta name="theme-color" content="#2563eb">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#22 · Housing & Real Estate</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/canadian-mortgage-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Canadian Mortgage Calculator</h1>
+    <p class="lead">Mortgage math done the Canadian way: semi-annual compounding and accelerated payments.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Purchase price</span><input type="number" name="price" value="549900" min="0" step="any"><small>A Windsor, Ontario home</small></label>
+      <label class="field"><span>Down payment</span><input type="number" name="down" value="54990" min="0" step="any"><small>10% of the price</small></label>
+      <div class="row">
+        <label class="field"><span>Rate (%)</span><input type="number" name="rate" value="4.39" min="0" step="any"><small>5-year fixed</small></label>
+        <label class="field"><span>Amortization (years)</span><input type="number" name="amortYears" value="25" min="1" max="30" step="1"></label>
+        <label class="field"><span>Term (years)</span><input type="number" name="termYears" value="5" min="0" max="30" step="1"></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Payment options</h3>
+      <div id="table"></div>
+      <h3>Balance over time</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of the mortgage balance by year, regular monthly against accelerated biweekly"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Canadian fixed-rate mortgages compound semi-annually, not monthly. The rate per payment is <code>(1 + rate / 2)^(2 / payments per year) - 1</code>. A monthly payment therefore uses a periodic rate of <code>(1 + 0.0439 / 2)^(1/6) - 1</code> at 4.39%.</p>
+    <p>The regular payment is the standard annuity formula, <code>pmt = loan x i / (1 - (1 + i)^-n)</code>, with <code>n</code> equal to amortization years times payments per year. The loan is the price minus the down payment.</p>
+    <p><strong>Accelerated biweekly</strong> pays half the monthly payment every two weeks, 26 times a year. <strong>Accelerated weekly</strong> pays a quarter of it 52 times a year. Both add up to 13 monthly payments a year, which is why they finish early.</p>
+    <p>Total interest, the balance at the end of the term, and interest saved come from a payment-by-payment schedule, capped at 600 months. Interest saved compares accelerated biweekly with regular monthly payments.</p>
+    <p>Limits: the rate is assumed fixed for the whole amortization. The tool ignores prepayment privileges, lump-sum payments, mortgage insurance, closing costs and rate changes at renewal.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/canadian-mortgage-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

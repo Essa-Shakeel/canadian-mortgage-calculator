@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Monthly payment on a fixed rate with semi-annual compounding, as Canadian lenders quote it",
+    "Compares monthly, semi-monthly, biweekly, weekly and accelerated payment schedules",
+    "Payoff time and interest saved for accelerated biweekly and accelerated weekly",
+    "Balance at the end of your fixed term and a balance-over-time chart",
+    "Runs in your browser with no sign-up, nothing sent anywhere"
+  ],
+  "how": "Canadian fixed rates compound semi-annually, so the periodic rate is `(1 + rate / 2)^(2 / payments per year) - 1`. The payment is the annuity formula over `amortization years x payments per year`. Accelerated options pay the monthly payment divided by 2 (biweekly) or 4 (weekly), which adds up to 13 monthly payments a year.",
+  "topics": ["mortgage", "canada", "personal-finance", "amortization"]
+}
